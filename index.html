@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Karjat Kirana - Grocery Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 300px;
+      background-color: #f5f5f5;
+      padding: 20px;
+      border-right: 1px solid #ddd;
+      height: 100vh;
+      overflow-y: auto;
+      position: sticky;
+      top: 0;
+    }
+
+    .sidebar h2 {
+      margin-top: 0;
+    }
+
+    .cart-items {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+
+    .cart-items li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .cart-items button {
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 3px 6px;
+      cursor: pointer;
+      border-radius: 3px;
+      margin-left: 10px;
+    }
+
+    .total {
+      font-weight: bold;
+      font-size: 18px;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+
+    h1, h2 {
+      margin: 0 0 10px;
+    }
+
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .product-card {
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      width: 200px;
+      padding: 10px;
+      text-align: center;
+      background: white;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: auto;
+    }
+
+    .product-card button {
+      margin-top: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: #666;
+    }
+
+    @media screen and (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .main-content {
+        padding: 10px;
+      }
+
+      .products {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>🛒 Cart</h2>
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="total">Total: ₹<span id="totalPrice">0</span></div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header>
+      <h1>Karjat Kirana</h1>
+      <p>Your local online grocery store</p>
+    </header>
+
+    <!-- Products -->
+    <section class="products" id="productList">
+      <div class="product-card" data-name="Rice - 5kg" data-price="250">
+        <img src="https://via.placeholder.com/200?text=Rice+5kg" alt="Rice">
+        <h3>Rice - 5kg</h3>
+        <p>₹250</p>
+        <button onclick="addToCart(this)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-name="Milk - 1L" data-price="60">
+        <img src="https://via.placeholder.com/200?text=Milk+1L" alt="Milk">
+        <h3>Milk - 1L</h3>
+        <p>₹60</p>
+        <button onclick="addToCart(this)">Add to Cart</button>
+      </div>
+
+      <!-- Add more product cards similarly... -->
+    </section>
+
+    <footer>
+      <p>© 2025 Karjat Kirana. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const cartItems = document.getElementById('cartItems');
+    const totalPrice = document.getElementById('totalPrice');
+    let cart = [];
+
+    function addToCart(button) {
+      const card = button.parentElement;
+      const name = card.getAttribute('data-name');
+      const price = parseFloat(card.getAttribute('data-price'));
+
+      const existingItem = cart.find(item => item.name === name);
+
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+
+      renderCart();
+    }
+
+    function removeFromCart(name) {
+      cart = cart.filter(item => item.name !== name);
+      renderCart();
+    }
+
+    function renderCart() {
+      cartItems.innerHTML = '';
+      let total = 0;
+
+      cart.forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          ${item.name} (x${item.quantity}) - ₹${item.price * item.quantity}
+          <button onclick="removeFromCart('${item.name}')">✕</button>
+        `;
+        cartItems.appendChild(li);
+        total += item.price * item.quantity;
+      });
+
+      totalPrice.textContent = total.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grocery Store - Karjat Kirana</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Karjat Kirana</h1>
+        <p>Your local online grocery store</p>
+    </header>
+
+    <!-- Existing Products Section (already has 30 products) -->
+    <section class="products">
+        <!-- Existing product cards here (from your code) -->
+        <!-- ... -->
+    </section>
+
+    <!-- 🥛 Dairy Products -->
+    <section class="products">
+        <h2>Dairy Products</h2>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-08-29 110249.png" alt="Milk">
+            <h3>Milk - 1L</h3>
+            <p>₹60</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-08-29 110600.png" alt="Curd">
+            <h3>Curd - 500g</h3>
+            <p>₹40</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-08-29 111101.png" alt="Butter">
+            <h3>Butter - 100g</h3>
+            <p>₹45</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 112310.png" alt="Ghee">
+            <h3>Ghee - 500ml</h3>
+            <p>₹280</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 112609.png" alt="Paneer">
+            <h3>Paneer - 200g</h3>
+            <p>₹80</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 112755.png" alt="Cheese Slices">
+            <h3>Cheese Slices - 10pcs</h3>
+            <p>₹90</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 113004.png" alt="Flavored Milk">
+            <h3>Flavored Milk - 200ml</h3>
+            <p>₹25</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 113159.png" alt="Lassi">
+            <h3>Lassi - 250ml</h3>
+            <p>₹30</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 113355.png" alt="Milk Powder">
+            <h3>Milk Powder - 200g</h3>
+            <p>₹110</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 113537.png" alt="Yogurt">
+            <h3>Fruit Yogurt - 100g</h3>
+            <p>₹35</p>
+        </div>
+    </section>
+
+    <!-- 🛁 Bathroom Products -->
+    <section class="products">
+        <h2>Bathroom Products</h2>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 114516.png" alt="Shampoo">
+            <h3>Shampoo - 200ml</h3>
+            <p>₹85</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 114615.png" alt="Toothpaste">
+            <h3>Toothpaste - 150g</h3>
+            <p>₹55</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 114709.png" alt="Toothbrush">
+            <h3>Toothbrush - Pack of 2</h3>
+            <p>₹40</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 114813.png" alt="Soap">
+            <h3>Bath Soap - 125g</h3>
+            <p>₹25</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 114920.png" alt="Body Lotion">
+            <h3>Body Lotion - 250ml</h3>
+            <p>₹150</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 115014.png" alt="Face Wash">
+            <h3>Face Wash - 100ml</h3>
+            <p>₹90</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 115109.png" alt="Hair Oil">
+            <h3>Hair Oil - 200ml</h3>
+            <p>₹70</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 115222.png" alt="Sanitary Pads">
+            <h3>Sanitary Pads - Pack of 10</h3>
+            <p>₹75</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 115318.png" alt="Shaving Cream">
+            <h3>Shaving Cream - 100g</h3>
+            <p>₹60</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 115409.png" alt="Handwash">
+            <h3>Handwash - 250ml</h3>
+            <p>₹45</p>
+        </div>
+    </section>
+
+    <!-- 🍖 Meat -->
+    <section class="products">
+        <h2>Meat</h2>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 115529.png" alt="Chicken">
+            <h3>Chicken - 1kg</h3>
+            <p>₹220</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 115634.png" alt="Mutton">
+            <h3>Mutton - 1kg</h3>
+            <p>₹600</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 115814.png" alt="Fish">
+            <h3>Fish - 1kg</h3>
+            <p>₹300</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 115928.png" alt="Chicken Wings">
+            <h3>Chicken Wings - 500g</h3>
+            <p>₹120</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 120109.png" alt="Minced Meat">
+            <h3>Minced Chicken - 500g</h3>
+            <p>₹150</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 120225.png" alt="Chicken Sausage">
+            <h3>Chicken Sausage - 250g</h3>
+            <p>₹100</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 120324.png" alt="Fish Fillet">
+            <h3>Fish Fillet - 500g</h3>
+            <p>₹180</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 120507.png" alt="Prawns">
+            <h3>Prawns - 500g</h3>
+            <p>₹250</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 120603.png" alt="Eggs">
+            <h3>Eggs - 6pcs</h3>
+            <p>₹45</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-07 120659.png" alt="Boneless Chicken">
+            <h3>Boneless Chicken - 500g</h3>
+            <p>₹170</p>
+        </div>
+    </section>
+
+    <!-- 🌶️ Masala -->
+    <section class="products">
+        <h2>Masala</h2>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 095915.png" alt="Garam Masala">
+            <h3>Garam Masala - 100g</h3>
+            <p>₹55</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 100112.png" alt="Jeera">
+            <h3>Jeera - 200g</h3>
+            <p>₹50</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 100229.png" alt="Haldi">
+            <h3>Turmeric - 200g</h3>
+            <p>₹40</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 100355.png" alt="Chaat Masala">
+            <h3>Chaat Masala - 100g</h3>
+            <p>₹30</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 100503.png" alt="Coriander Powder">
+            <h3>Coriander Powder - 200g</h3>
+            <p>₹35</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 100621.png" alt="Mustard Seeds">
+            <h3>Mustard Seeds - 100g</h3>
+            <p>₹25</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 100809.png" alt="Fennel Seeds">
+            <h3>Fennel Seeds - 100g</h3>
+            <p>₹28</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 100914.png" alt="Cumin Powder">
+            <h3>Cumin Powder - 100g</h3>
+            <p>₹32</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 101015.png" alt="Black Pepper">
+            <h3>Black Pepper - 100g</h3>
+            <p>₹60</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 101128.png" alt="Kitchen King">
+            <h3>Kitchen King Masala - 100g</h3>
+            <p>₹40</p>
+        </div>
+    </section>
+
+    <!-- 🍫 Chocolates -->
+    <section class="products">
+        <h2>Chocolates</h2>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 101245.png" alt="Dairy Milk">
+            <h3>Dairy Milk - 50g</h3>
+            <p>₹25</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 101354.png" alt="KitKat">
+            <h3>KitKat - 2 Finger</h3>
+            <p>₹20</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 101513.png" alt="Perk">
+            <h3>Perk - 30g</h3>
+            <p>₹10</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 101616.png" alt="5 Star">
+            <h3>5 Star - 40g</h3>
+            <p>₹15</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 101737.png" alt="Snickers">
+            <h3>Snickers - 42g</h3>
+            <p>₹30</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 101917.png" alt="Gems">
+            <h3>Cadbury Gems - 20g</h3>
+            <p>₹10</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 102049.png" alt="Munch">
+            <h3>Munch - 25g</h3>
+            <p>₹10</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 102154.png" alt="Silk">
+            <h3>Silk - 60g</h3>
+            <p>₹70</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 102256.png" alt="Ferrero">
+            <h3>Ferrero Rocher - 4 pcs</h3>
+            <p>₹120</p>
+        </div>
+        <div class="product-card">
+            <img src="D:\grocery\images\Screenshot 2025-09-17 102359.png" alt="Bournville">
+            <h3>Bournville - 80g</h3>
+            <p>₹90</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Karjat Kirana. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
